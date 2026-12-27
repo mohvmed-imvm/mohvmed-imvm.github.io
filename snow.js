@@ -43,7 +43,10 @@
   setInterval(findSolid, 1500); // الكروت بتتغيّر مع الفلاتر واللغة
 
   let last = 0;
+  let on = true;
+  try { on = localStorage.getItem('4u-snow') !== 'off'; } catch (e) {}
   function frame(now) {
+    if (!on) return;
     const dt = Math.min((now - last) / 1000, 0.05); last = now;
     x.clearRect(0, 0, W, H);
     const img = document.body.classList.contains('light-mode') ? blue : white;
@@ -61,6 +64,35 @@
     });
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  if (on) requestAnimationFrame(frame); else c.style.display = 'none';
+
+  // زرار تشغيل وقفل التلج جوه الإعدادات
+  const panel = document.getElementById('settingsPanel');
+  if (panel) {
+    const label = document.createElement('label'); label.className = 'settings-label';
+    const box = document.createElement('div'); box.className = 'settings-options';
+    const btns = [true, false].map(v => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'settings-option';
+      b.onclick = () => {
+        if (on === v) return;
+        on = v;
+        try { localStorage.setItem('4u-snow', v ? 'on' : 'off'); } catch (e) {}
+        c.style.display = v ? 'block' : 'none';
+        if (v) requestAnimationFrame(frame);
+        paint();
+      };
+      box.append(b); return b;
+    });
+    const paint = () => {
+      const en = document.documentElement.lang === 'en';
+      label.textContent = en ? 'Snow effect' : 'تأثير التلج';
+      btns[0].textContent = en ? '❄ On' : '❄ شغال';
+      btns[1].textContent = en ? 'Off' : 'مقفول';
+      btns[0].classList.toggle('active', on); btns[1].classList.toggle('active', !on);
+    };
+    panel.append(label, box);
+    document.addEventListener('4u:languagechange', paint);
+    paint();
+  }
   console.log('4U snow: on');
 })();

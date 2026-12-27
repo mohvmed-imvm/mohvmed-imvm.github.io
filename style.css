@@ -2353,3 +2353,16 @@ body.light-mode .price-tag, body.light-mode .price-base { color:#805b12; }
 }
 
 body.light-mode .card-price .offer strong { color: #b8246f; border-color: #b8246f; }
+
+/* ===== الترس ف نص الزرار ===== */
+.settings-btn { padding:0; }
+.settings-btn svg { display:block; }
+
+/* ===== مشترياتي وتسجيل الدخول ميختفوش ===== */
+.header-actions { flex-shrink:0; }
+@media (min-width:621px) and (max-width:1240px) {
+  .header-inner { flex-wrap:wrap; row-gap:0; padding-top:8px; }
+  .header .nav { order:9; width:100%; justify-content:safe center; overflow-x:auto; white-space:nowrap; padding:8px 0 10px; scrollbar-width:none; }
+  .header .nav a { flex-shrink:0; }
+  .section, #top { scroll-margin-top:125px; }
+}

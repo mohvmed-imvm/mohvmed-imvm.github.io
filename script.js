@@ -73,7 +73,7 @@ const templates = [
     },
     en: {
       title: "Christmas Tree",
-      description: "A birthday cake design: press and hold, swipe through the photos, and open a book with your message and a song.",
+      description: "A cute Christmas design: password, a Christmas tree hung with your photos, a letter, a big message and a song ❤️<br> Includes 4 free photos.",
       type: "Personal occasion"
     }
   },
@@ -97,7 +97,7 @@ const templates = [
     },
     en: {
       title: "Christmas Letter",
-      description: "A birthday cake design: press and hold, swipe through the photos, and open a book with your message and a song.",
+      description: "A cute Christmas design: password, a Christmas tree hung with your photos, a letter, a big message and a song ❤️<br> Includes 4 free photos.",
       type: "Personal occasion"
     }
   },
@@ -121,7 +121,7 @@ const templates = [
     },
     en: {
       title: "New Year",
-      description: "A snowy New Year design with a countdown, gift boxes that open into letters, each with its own song, and a final message on a rolled paper.",
+      description: "A calm New Year design: password, a song, a big message, photos arranged as a Christmas tree, photos by month, and the date you met counting up to New Year ❤️<br> Includes 3 free photos.",
       type: "Special occasion"
     }
   },
@@ -144,7 +144,7 @@ const templates = [
     },
     en: {
       title: "Secure Message",
-      description: "A birthday cake design: press and hold, swipe through the photos, and open a book with your message and a song.",
+      description: "A cute pink design: password, fingerprint, a letter, a big message, photos, a song, and a cake with heart-shaped candle flames you blow out ❤️<br> Includes 3 free photos.",
       type: "Personal occasion"
     }
   },
@@ -166,7 +166,7 @@ const templates = [
     },
     en: {
       title: "Letter Password",
-      description: "A gentle letter design with a password screen, a long message, both your names, photos, and a song.",
+      description: "A delicate letter design: password, a letter page with a big message, your name and theirs, photos and a song ❤️<br> Includes 3 free photos.",
       type: "Personal occasion"
     }
   },
@@ -187,7 +187,7 @@ const templates = [
     },
     en: {
       title: "Cake",
-      description: "A birthday cake design: press and hold, swipe through the photos, and open a book with your message and a song.",
+      description: "A romantic burgundy design: fingerprint, a countdown with the birthday person's name, a book with your photos and your message to them, heart-shaped photos, photos you flip like an album, and a cake with candles that reveals balloons and a photo you love ❤️<br> Includes 3 free photos.",
       type: "Personal occasion"
     }
   },
@@ -208,7 +208,7 @@ const templates = [
     },
     en: {
       title: "Midnight",
-      description: "A gift with a countdown, a present, a message, photos, and music of your choice.",
+      description: "A calm blue design: countdown, gift box, photos, a song, a message, and your two names side by side ❤️<br> Includes 5 free photos.",
       type: "Personal occasion"
     }
   },
@@ -230,7 +230,7 @@ const templates = [
     },
     en: {
       title: "Chat",
-      description: "A chat-style design with an open number of messages and photos, a voice note or a song, the date of the occasion, and a long message.",
+      description: "A chat design: unlimited messages and photos, a voice recording of you, a song or both, the date of the occasion, and a big message ❤️<br> Includes 2 free photos.",
       type: "Special occasion"
     }
   },
@@ -251,7 +251,7 @@ const templates = [
     },
     en: {
       title: "Book",
-      description: "A storybook design to make up through your story: every photo comes with a message and the date of that special day.",
+      description: "A book design: each photo faces a message with the date of that special photo, a song, and a short message ❤️<br> Includes 3 free photos.",
       type: "Special occasion"
     }
   },
@@ -272,7 +272,7 @@ const templates = [
     },
     en: {
       title: "Letter",
-      description: "A love-letter design: every tap reveals another word of the letter, along with your photos together.",
+      description: "A letter design: each line of the letter appears when you tap the button, plus photos, a song and a short message ❤️<br> Includes 3 free photos.",
       type: "Special occasion"
     }
   },
@@ -294,7 +294,7 @@ const templates = [
     },
     en: {
       title: "Blue Call",
-      description: "A phone-style gift: a call with your name and photo, a password, photos, a message, and a song. (password:LOVE)",
+      description: "A phone design: a call with your name and photo, password, photos, a message and a song ❤️<br> Includes 3 free photos.",
       type: "Personal occasion"
     }
   },
@@ -316,7 +316,7 @@ const templates = [
     },
     en: {
       title: "Pink Call",
-      description: "A cute mobile-style gift: answer the call and enter the password to unlock the gift. (password:1111)",
+      description: "A cute phone design: you have to answer and enter the password for the gift to open.<br> Includes 3 free photos.",
       type: "Personal occasion"
     }
   },
@@ -337,7 +337,7 @@ const templates = [
     },
     en: {
       title: "Radio",
-      description: "A nostalgic vintage-radio design to deliver your message and confession in a different way.",
+      description: "A radio design: photos and voice recordings that play together, a page with messages and photos, and a song ❤️<br> Includes 8 free photos.",
       type: "Special occasion"
     }
   },
@@ -359,7 +359,7 @@ const templates = [
     },
     en: {
       title: "Football",
-      description: "A football-themed birthday gift for football fans.",
+      description: "A football player design: animation and a real penalty kick, their name and age on the cup, a message on the cup's paper, and a song ❤️",
       type: "Personal occasion"
     }
   },
@@ -381,7 +381,7 @@ const templates = [
     },
     en: {
       title: "Pink Box",
-      description: "A calm pink design with a gift box, a message, and a song.",
+      description: "A calm pink design: gift box, a message and a song ❤️",
       type: "Personal occasion"
     }
   },
@@ -402,7 +402,7 @@ const templates = [
     },
     en: {
       title: "Burgundy Box",
-      description: "A calm burgundy design with a gift box, photos arranged as a bouquet, a message, and a song.",
+      description: "A calm burgundy design: gift box, photos arranged as a bouquet, a message and a song ❤️<br> Includes 5 free photos.",
       type: "Special anniversary"
     }
   },
@@ -423,7 +423,7 @@ const templates = [
     },
     en: {
       title: "Valentine Box",
-      description: "A calm design with a gift box, photos arranged as a bouquet, a message, and a song.",
+      description: "A calm design: gift box, photos arranged as a bouquet, a message and a song ❤️<br> Includes 5 free photos.",
       type: "Special anniversary"
     }
   },
@@ -444,7 +444,7 @@ const templates = [
     },
     en: {
       title: "Valentine Letter",
-      description: "A red letter design with a message inside the letter, a song, and photos.",
+      description: "A red letter design: a message inside the letter, a song and photos ❤️<br> Includes 3 free photos.",
       type: "Special anniversary"
     }
   },
@@ -465,7 +465,7 @@ const templates = [
     },
     en: {
       title: "Graduation Boy",
-      description: "A graduation gift for him: a 0-to-100 progress bar that tracks his achievements, with messages to celebrate him.",
+      description: "A graduation gift for a boy: a 0 to 100 bar showing his achievements are complete, and messages to celebrate him.",
       type: "Important achievement"
     }
   },
@@ -486,7 +486,7 @@ const templates = [
     },
     en: {
       title: "Purple Book",
-      description: "A graduation gift for her: a book whose pages are her photos and personal messages from you.",
+      description: "A book design: each photo faces a message with the date of that special photo, a song, and a short message ❤️",
       type: "Important achievement"
     }
   }
@@ -1397,7 +1397,7 @@ observeReveals();
     "من الفكرة لحد": "From an idea to the",
     "المفاجأة": "surprise",
     "اختار التصميم": "Choose a design",
-    "ابعت التفاصيل": "Send the details",
+    "ابعت التفاصيل": "Confirm your order",
     "استلم رابط هديتك": "Receive your gift link",
     "عندك مناسبة في بالك؟": "Have an occasion in mind?",
     "يلا نعملها هدية": "Let's make it a gift",
@@ -1419,7 +1419,7 @@ observeReveals();
       "خصوصية كاملة",
       "Complete privacy",
       "خصوصيتك أولويتنا؛ لا نحتفظ بالصور أو المعلومات الشخصية، ولا يمكن لأحد رؤيتها. يتم حذف موقعك وبياناته من منصتنا خلال 10 أيام من إصداره.",
-      "Your privacy comes first. We don't retain photos or personal information, and no one else can view them. Your website and its data are deleted from our platform within 10 days of creation."
+      "Your photos and all your data are our full responsibility. Nothing of yours gets posted on social media."
     ],
     [
       "ديزاين مميز",
@@ -1464,19 +1464,19 @@ observeReveals();
       "اختار الديزاين",
       "Choose a design",
       "اتفرج ع الديزاينز واختار الديزاين اللي عجبك.",
-      "Browse the previews and choose the design that fits your occasion."
+      "Browse the designs and choose the one you like."
     ],
     [
       "اكد الاوردر",
       "Send the details",
       "بعد ما تختار الديزاين تدوس اطلب وراجع الاوردر بتاعك معانا.",
-      "Message us on WhatsApp to share the name, message, photos, and any changes."
+      "After choosing a design, tap Order and review your order with us."
     ],
     [
       "استلم هديتك",
-      "Receive your gift link",
+      "Receive your gift",
       "الاوردر بيخلص خلال ربع ساعه من تاكيد الاوردر بعد ما تبعتلنا الداتا وبتقدر تشوفه بنفسك لمده 3 دقايق وبيتقفل مؤقتا لحد ما تكمل الحساب.",
-      "Once we agree on the details, price, you will receive the link to your website within half an hour and can share it."
+      "Your order is finished within 15 minutes of confirming it and sending us your details. You can view it yourself for 3 minutes, then it is paused until you complete the payment."
     ]
   ];
 
@@ -1597,7 +1597,7 @@ observeReveals();
       const sectionTitles = [
         [
           ".section#templates .section-heading h2",
-          'Choose a gift that <span class="gradient-text">feels like you</span>'
+          'Choose your <span class="gradient-text">design</span>'
         ],
         [
           ".section#features .section-heading h2",
@@ -1617,7 +1617,7 @@ observeReveals();
       const sectionDescriptions = [
         [
           ".section#templates .section-heading p",
-          "Browse the designs and preview them right here without leaving the page. Every design shows its price. Found one you like? Order it in one tap on WhatsApp."
+          "Take your time browsing the designs. Tap Preview to open a design. Like one? Tap Order and WhatsApp opens with a ready message. Send it to us so we can start your order."
         ],
         [
           ".section#features .section-heading p",
@@ -1638,7 +1638,7 @@ observeReveals();
 
       if (contactTitle) {
         contactTitle.innerHTML =
-          'Have an occasion in mind?<br><span class="gradient-text">Let’s make it a memory</span>';
+          'Have an occasion in mind?<br><span class="gradient-text">Let’s make it a gift</span>';
       }
 
       const eyebrow = document.querySelector(".hero .eyebrow");
