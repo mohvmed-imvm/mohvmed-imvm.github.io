@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كلمنا - 4U celebrations</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232a1b3a'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='800' text-anchor='middle' fill='%23f4dfb0' font-family='Arial,sans-serif'%3E4U%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.op-main{max-width:640px;margin:0 auto;padding:26px 16px 60px}
+.op-main h1{font-size:26px;margin:0 0 16px}
+.box{margin-top:14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);line-height:1.9}
+.box h2{margin:0 0 6px;font-size:18px;color:var(--pink)}
+.box ul{margin:0;padding-inline-start:20px}
+.pay{display:flex;flex-direction:column;gap:12px}
+.pay div{display:flex;align-items:center;justify-content:center;min-height:96px;padding:12px;border-radius:18px;background:#fff;color:#2a1b3a;font-size:22px;font-weight:800}
+.pay img{max-width:80%;max-height:70px}
+.big{display:block;margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);font-weight:800;text-align:center;text-decoration:none}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+.ct{margin-top:14px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.ct-head{display:flex;gap:14px;align-items:center}
+.ct-head>i{display:flex;flex:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:rgba(255,142,203,.14);color:var(--pink);font-size:20px}
+.ct h2{margin:0;font-size:17px}
+.ct p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.ct input,.ct textarea{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:16px}
+.ct-send{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border:0;border-radius:30px;background:var(--pink);color:#1b1429;font:inherit;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+.ct-err{margin-top:6px;color:#ff7a7a;font-size:13px}
+.ct-follow{text-align:center;margin:34px 0 12px;font-size:17px}
+.ct-social{display:grid;grid-template-columns:repeat(4,64px);justify-content:center;gap:12px}
+.ct-social a{display:flex;align-items:center;justify-content:center;height:64px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--pink);font-size:28px}
+</style>
+</head>
+<body>
+<header class="header" id="header">
+    <div class="container header-inner">
+
+      <a href="index.html" class="brand" aria-label="4U celebrations - الرئيسية">
+        <div class="brand-symbol">4U</div>
+        <div class="brand-name">
+          celebrations
+          <span>MAKE IT SPECIAL</span>
+        </div>
+      </a>
+
+<nav class="nav" aria-label="القائمة الرئيسية">
+        <a href="index.html" data-en="Home">الرئيسية</a>
+        <a href="index.html#pricing" data-en="Prices">الاضافات</a>
+        <a href="index.html#qr" data-en="QR code">كود QR</a>
+        <a href="index.html#templates" data-en="Designs">الديزاينز</a>
+        <a href="index.html#how" data-en="How to order">طريقة الطلب</a>
+        <a href="index.html#faq" data-en="FAQ">أسئلة</a>
+        <a href="index.html#reviews" data-en="Reviews">آراء العملاء</a>
+        <a href="index.html#contact" data-en="Contact Us">كلمنا</a>
+      </nav>
+
+    </div>
+  </header>
+<main class="op-main">
+<h1 data-en="Contact Us">كلمنا</h1>
+<section class="ct">
+  <div class="ct-head"><i class="fa-solid fa-gift"></i><div><h2 data-en="New order">عايز أعمل أوردر</h2><p data-en="Pick a design and order in a minute.">اختار ديزاين واطلبه في دقيقة.</p></div></div>
+  <a class="ct-send" href="index.html#templates" data-en="Browse designs">شوف الديزاينات</a>
+</section>
+<section class="ct" data-subject="عندي مشكلة">
+  <div class="ct-head"><i class="fa-solid fa-triangle-exclamation"></i><div><h2 data-en="I have a problem">عندي مشكلة</h2><p data-en="Something broken? Tell us.">عطل في الموقع أو في أوردرك؟ احكيلنا.</p></div></div>
+  <textarea rows="3" placeholder="اكتب مشكلتك..."></textarea>
+  <div class="ct-err" role="alert"></div>
+  <button type="button" class="ct-send" data-en="Send on WhatsApp">ابعت على واتساب</button>
+</section><section class="ct" data-subject="استفسار أو تعديل على أوردر">
+  <div class="ct-head"><i class="fa-solid fa-box"></i><div><h2 data-en="Order question or change">استفسار أو تعديل على أوردر</h2><p data-en="Add your order ID so we can help faster.">اكتب رقم الطلب عشان نوصلك أسرع.</p></div></div>
+  <input type="text" dir="ltr" placeholder="4U-XXXX-XXXX">
+  <textarea rows="3" placeholder="اكتب استفسارك أو التعديل..."></textarea>
+  <div class="ct-err" role="alert"></div>
+  <button type="button" class="ct-send" data-en="Send on WhatsApp">ابعت على واتساب</button>
+</section><section class="ct" data-subject="عايز ديزاين مخصوص">
+  <div class="ct-head"><i class="fa-solid fa-wand-magic-sparkles"></i><div><h2 data-en="Custom design">عايز ديزاين مخصوص</h2><p data-en="Have your own idea?">مش لاقي الديزاين اللي في دماغك؟</p></div></div>
+  <textarea rows="3" placeholder="اوصف فكرتك..."></textarea>
+  <div class="ct-err" role="alert"></div>
+  <button type="button" class="ct-send" data-en="Send on WhatsApp">ابعت على واتساب</button>
+</section><section class="ct" data-subject="اقتراح أو نصيحة">
+  <div class="ct-head"><i class="fa-solid fa-lightbulb"></i><div><h2 data-en="Suggestion">اقتراح أو نصيحة</h2><p data-en="Your ideas help us improve.">رأيك بيساعدنا نبقى أحسن.</p></div></div>
+  <textarea rows="3" placeholder="اكتب اقتراحك..."></textarea>
+  <div class="ct-err" role="alert"></div>
+  <button type="button" class="ct-send" data-en="Send on WhatsApp">ابعت على واتساب</button>
+</section>
+<h2 class="ct-follow" data-en="Follow us">تابعنا</h2>
+<div class="ct-social">
+  <a href="https://wa.me/201040275280" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  <a href="https://www.instagram.com/4u_celebrations/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+  <a href="https://www.tiktok.com/@4u_celebrations" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+  <a href="https://www.facebook.com/profile.php?id=100089993876704" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+</div>
+</main>
+<script>
+// نفس اللغة والمظهر اللي العميل مختارهم في الموقع
+try {
+  const lang = localStorage.getItem('4u-language') || 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  if (localStorage.getItem('4u-theme') === 'light') document.body.classList.add('light-mode');
+  if (lang === 'en') document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset.en; });
+} catch (e) {}
+</script>
+<script src="account.js"></script>
+<script>
+// الرسالة بتروح واتساب، وأولها اسم المستخدم لو العميل مسجّل دخول
+document.querySelectorAll('.ct[data-subject]').forEach(sec => {
+  sec.querySelector('button').onclick = () => {
+    const en = document.documentElement.lang === 'en';
+    const text = sec.querySelector('textarea').value.trim(), err = sec.querySelector('.ct-err');
+    err.textContent = text ? '' : (en ? 'Write your message first.' : 'اكتب رسالتك الأول.');
+    if (!text) return;
+    const user = window.fourU && window.fourU.user();
+    const id = sec.querySelector('input');
+    const lines = [user ? 'اسم المستخدم: ' + user.email.split('@')[0] : '', 'سبب التواصل: ' + sec.dataset.subject,
+      id && id.value.trim() ? 'رقم الطلب: ' + id.value.trim() : '', text];
+    window.open('https://wa.me/201040275280?text=' + encodeURIComponent(lines.filter(Boolean).join('\n')), '_blank');
+  };
+});
+</script>
+<script src="menu.js"></script>
+<script src="ga.js"></script>
+</body>
+</html>

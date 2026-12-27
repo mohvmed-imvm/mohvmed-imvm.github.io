@@ -87,6 +87,12 @@
 .o-done .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .o-done .o-btn{padding:10px 20px;font-size:14px}
 .o-done .o-ghost{padding:10px 18px;border:1px solid var(--line);border-radius:30px;background:none;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.ac-field{margin-bottom:12px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ac-field span{display:block;font-size:12px;color:var(--muted)}
+.ac-value{margin-top:4px;font-weight:800;text-align:start;overflow-wrap:anywhere}
+html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
+.ac-main{display:block;text-align:center;margin-top:18px}
+.ac-out{display:block;width:100%;margin-top:48px;padding:13px;border:0;border-radius:30px;background:#e5484d;color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .o-det{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);white-space:pre-line;line-height:1.8;font-size:14px;color:var(--muted)}
 .o-total{margin-top:10px;font-weight:800}
 .o-msg{padding:20px;text-align:center;color:var(--muted)}
@@ -333,8 +339,7 @@
     }
     const hello = el('div', 'o-hello'), who = el('div');
     who.append(el('h2', '', t('أهلاً بيك 👋', 'Welcome 👋')), el('small', '', user.email));
-    const out = el('button', 'o-link', t('تسجيل خروج', 'Log out')); out.type = 'button'; out.onclick = () => openLogout();
-    hello.append(who, out); box.append(hello);
+    hello.append(who); box.append(hello);
     if (loadError) return box.append(el('div', 'o-msg', t('مش قادرين نجيب الطلبات دلوقتي، جرب تاني.', 'Could not load orders, try again.')));
     if (orders === null) return box.append(el('div', 'o-msg', t('بنحمّل أوردراتك...', 'Loading your orders...')));
     const stats = el('div', 'o-stats');
@@ -508,7 +513,38 @@
     renderReviews();
   }
 
-  function renderAll() { renderHeaderBtn(); renderOrders(); }
+  /* ---------- صفحة حسابي (account.html) ---------- */
+  function renderAccount() {
+    const box = document.getElementById('myAccount');
+    if (!box) return;
+    box.textContent = '';
+    if (!ready) return box.append(el('div', 'o-msg', t('لحظة...', 'One moment...')));
+    const card = el('div', 'o-empty');
+    const btn = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
+    if (!user) {
+      card.append(el('h2', '', t('مش مسجّل دخول', 'You are not logged in')),
+        el('p', '', t('سجّل دخول أو اعمل حساب عشان تشوف بياناتك وأوردراتك.', 'Log in or sign up to see your details and orders.')),
+        btn('o-btn', t('تسجيل الدخول / حساب جديد', 'Log in / Sign up'), () => openLogin({ mode: 'up' })));
+      return box.append(card);
+    }
+    const meta = user.user_metadata || {};
+    const field = (label, value, ltr) => {
+      const f = el('div', 'ac-field'); const v = el('div', 'ac-value', value || '—'); if (ltr) v.dir = 'ltr';
+      f.append(el('span', '', label), v); box.append(f);
+    };
+    field(t('اسم المستخدم', 'Username'), String(user.email).split('@')[0], true);
+    field(t('الإيميل', 'Email'), user.email, true);
+    field(t('رقم الواتساب', 'WhatsApp number'), meta.phone, true);
+    field(t('رقم العميل', 'Customer ID'), meta.display_name, true);
+    const n = orders ? orders.length : null;
+    field(t('الأوردرات', 'Orders'), n === null ? t('بنشوف...', 'Checking...') : n ? t(`${n} أوردر على حسابك`, `${n} order(s)`) : t('مفيش أوردرات لسه', 'No orders yet'));
+    if (n !== null) {
+      const a = el('a', 'o-btn ac-main', n ? t('مشترياتي', 'My orders') : t('اعمل أوردر', 'Place an order'));
+      a.href = n ? 'orders.html' : 'index.html#templates'; box.append(a);
+    }
+    box.append(btn('ac-out', t('تسجيل الخروج', 'Log out'), () => openLogout()));
+  }
+  function renderAll() { renderAccount(); renderHeaderBtn(); renderOrders(); }
 
   /* ---------- تسجيل الأوردر (بيتبعت وانت بتفتح الواتساب) ---------- */
   // رقم الطلب: عشوائي، 8 حروف وأرقام من غير الحروف المتشابهة (I O 0 1). مثال: 4U-K7M2-QX9D
@@ -557,6 +593,7 @@
         loadOrders(); window.dispatchEvent(new Event('fouru-auth'));
         if (_ev !== 'TOKEN_REFRESHED' && !rvText) renderReviews();
         if (!isFirst || user) return;
+        if (!onOrdersPage() && !document.getElementById('templates')) return; // صفحات المعلومات من غير نافذة
         if (onOrdersPage()) {
           setTimeout(() => openLogin({ mode: 'in', note: t('لازم تسجّل دخول الأول عشان تشوف أوردراتك اللي اشتريتها.', 'Please log in first to see the orders you purchased.') }), 600);
           return;

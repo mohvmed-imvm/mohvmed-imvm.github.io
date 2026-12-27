@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من احنا - 4U celebrations</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232a1b3a'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='800' text-anchor='middle' fill='%23f4dfb0' font-family='Arial,sans-serif'%3E4U%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.op-main{max-width:640px;margin:0 auto;padding:26px 16px 60px}
+.op-main h1{font-size:26px;margin:0 0 16px}
+.box{margin-top:14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);line-height:1.9}
+.box h2{margin:0 0 6px;font-size:18px;color:var(--pink)}
+.box ul{margin:0;padding-inline-start:20px}
+.pay{display:flex;flex-direction:column;gap:12px}
+.pay div{display:flex;align-items:center;justify-content:center;min-height:96px;padding:12px;border-radius:18px;background:#fff;color:#2a1b3a;font-size:22px;font-weight:800}
+.pay img{max-width:80%;max-height:70px}
+.big{display:block;margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);font-weight:800;text-align:center;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="header" id="header">
+    <div class="container header-inner">
+
+      <a href="index.html" class="brand" aria-label="4U celebrations - الرئيسية">
+        <div class="brand-symbol">4U</div>
+        <div class="brand-name">
+          celebrations
+          <span>MAKE IT SPECIAL</span>
+        </div>
+      </a>
+
+<nav class="nav" aria-label="القائمة الرئيسية">
+        <a href="index.html" data-en="Home">الرئيسية</a>
+        <a href="index.html#pricing" data-en="Prices">الاضافات</a>
+        <a href="index.html#qr" data-en="QR code">كود QR</a>
+        <a href="index.html#templates" data-en="Designs">الديزاينز</a>
+        <a href="index.html#how" data-en="How to order">طريقة الطلب</a>
+        <a href="index.html#faq" data-en="FAQ">أسئلة</a>
+        <a href="index.html#reviews" data-en="Reviews">آراء العملاء</a>
+        <a href="index.html#contact" data-en="Contact Us">كلمنا</a>
+      </nav>
+
+    </div>
+  </header>
+<main class="op-main">
+<h1 data-en="About us">من احنا</h1>
+<section class="box"><h2 data-en="4U celebrations">4U celebrations</h2><ul><li data-en="We make custom digital gift websites with your names, photos and songs.">بنعمل مواقع هدايا رقمية مخصوصة للي بتحبهم، بأساميكم وصوركم وأغانيكم.</li><li data-en="Add a QR code and print it on a card or gift box.">تقدر تضيف كود QR وتطبعه على كارت أو علبة الهدية.</li></ul></section><section class="box"><h2 data-en="Why us">ليه احنا</h2><ul><li data-en="Every site is made for its owner.">كل موقع بيتعمل مخصوص لصاحبه.</li><li data-en="We follow up on WhatsApp from order to delivery.">بنتابع معاك على واتساب من أول الطلب للتسليم.</li><li data-en="Track your order from the My Orders page.">تقدر تتابع حالة أوردرك من صفحة مشترياتي.</li></ul></section>
+</main>
+<script>
+// نفس اللغة والمظهر اللي العميل مختارهم في الموقع
+try {
+  const lang = localStorage.getItem('4u-language') || 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  if (localStorage.getItem('4u-theme') === 'light') document.body.classList.add('light-mode');
+  if (lang === 'en') document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset.en; });
+} catch (e) {}
+</script>
+<script src="menu.js"></script>
+<script src="ga.js"></script>
+</body>
+</html>

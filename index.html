@@ -93,22 +93,21 @@
         <a href="#how" data-en="How to order">طريقة الطلب</a>
         <a href="#faq" data-en="FAQ">أسئلة</a>
         <a href="#reviews" data-en="Reviews">آراء العملاء</a>
-        <a href="#contact" data-en="Contact Us">كلمنا</a>
+        <a href="#contact" data-en="Contact Us">ديزاين مخصوص</a>
       </nav>
-      
-      <div class="header-actions">
-        <button type="button" class="header-cta orders-cta" id="ordersBtn">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
-          <span>مشترياتي</span>
-        </button>
-        <button type="button" class="header-cta login-cta" id="loginBtn">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-          <span>تسجيل الدخول</span>
-        </button>
-      </div>
 
     </div>
   </header>
+  <!-- طرق الدفع -->
+  <style>
+    .pay-box{display:flex;align-items:center;padding:6px 9px;border-radius:8px;background:#fff;color:#2a1b3a;font-size:12px;font-weight:800;line-height:1}
+    .pay-box img{display:block;width:auto}
+  </style>
+  <div class="container" dir="ltr" style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-top:10px">
+    <div class="pay-box"><img src="instapay.svg" alt="InstaPay" style="height:13px" onerror="this.replaceWith('InstaPay')"></div>
+    <div class="pay-box"><img src="vodafone-cash.png" alt="Vodafone Cash" style="height:22px" onerror="this.replaceWith('Vodafone Cash')"></div>
+  </div>
+
 
   <main>
 
@@ -405,6 +404,8 @@
 <script src="extra.js"></script>
 <script src="script.js"></script>
 <script src="account.js"></script>
+<script src="menu.js"></script>
+<script src="ga.js"></script>
 <!-- رسالة تغيير الرقم --><!--
 <div id="numNotice" style="position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px;font-family:'Segoe UI',Tahoma,sans-serif;direction:rtl;">
   <div style="background:#fff;border-radius:20px;padding:26px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);">

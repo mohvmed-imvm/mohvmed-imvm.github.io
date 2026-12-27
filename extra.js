@@ -8,9 +8,54 @@ function translateExtra() {
 new MutationObserver(translateExtra).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 translateExtra();
 /* سلة الطلب: بتفتح لما العميل يدوس اطلب على أي قالب */
-const dlg = document.createElement('dialog');
-dlg.className = 'cart';
-document.body.append(dlg);
+// تفاصيل الأوردر بقت في ضهر الكارت: الكارت بيلف بدل ما تطلع نافذة
+const dlg = document.createElement('div');
+dlg.className = 'cart cart-back';
+let host = null;
+const flipCss = document.createElement('style');
+flipCss.textContent = `.template-card.flipped,.template-card.turning{transform:none;transition:none!important}
+.template-card.turning{will-change:transform;backface-visibility:hidden}
+.template-card.flipped{transform:none!important}
+.template-card.flipped>:not(.cart-back){display:none!important}
+.cart.cart-back{display:flex;flex-direction:column;position:static;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:transparent}
+.cart-back .c-body{flex:1;min-height:0;max-height:none;overflow-y:auto}
+.cart-back .cart-close{flex:none;padding:7px 14px;border:1px solid var(--pink);border-radius:20px;color:var(--pink);font:inherit;font-size:13px}
+html[dir=ltr] .cart-back .cart-close{order:-1}`;
+document.head.append(flipCss);
+
+// لفة ناعمة: نص لفة، نغيّر الوش، ونكمّل
+function turn(card, swap, done) {
+  const at = (d, s) => ({ transform: `perspective(1400px) rotateY(${d}deg) scale(${s})` });
+  if (!card.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { swap(); if (done) done(); return; }
+  card.classList.add('turning');
+  const out = card.animate([at(0, 1), at(90, .94)], { duration: 320, easing: 'cubic-bezier(.45,0,.9,.6)', fill: 'forwards' });
+  out.onfinish = () => {
+    swap();
+    // فريم واحد عشان المتصفح يرسم الضهر قبل ما يكمّل اللفة
+    requestAnimationFrame(() => {
+      const back = card.animate([at(-90, .94), at(0, 1)], { duration: 420, easing: 'cubic-bezier(.15,.6,.25,1)', fill: 'backwards' });
+      out.cancel();
+      back.onfinish = () => { card.classList.remove('turning'); if (done) done(); };
+    });
+  };
+}
+function unflip() {
+  if (host) { host.classList.remove('flipped'); host.style.height = ''; }
+  dlg.remove(); host = null; dlg.open = false;
+}
+function flipTo(card) {
+  if (host === card) return;
+  unflip(); // كارت واحد بس يبقى مقلوب
+  host = card; dlg.open = true;
+  // الكارت بيفضل بنفس طوله عشان الصفحة ما تنطّش
+  const h = Math.max(card.offsetHeight, Math.min(560, innerHeight - 90));
+  turn(card, () => {
+    if (host !== card) return;
+    card.style.height = h + 'px';
+    card.classList.add('flipped'); card.append(dlg);
+  }, () => { if (host === card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+}
+dlg.close = () => { const card = host; if (card) turn(card, () => { if (host === card) unflip(); }); };
 
 const toNumber = text => Number(String(text)
   .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
@@ -233,7 +278,7 @@ function openLink(t) {
   linkDlg.showModal();
 }
 
-function openCart(title, base) {
+function openCart(title, base, card) {
   const en = document.documentElement.lang === 'en';
   const t = (ar, eng) => (en ? eng : ar);
   const cur = t(' ج.م', ' EGP');
@@ -244,7 +289,7 @@ function openCart(title, base) {
   dlg.innerHTML = `
     <header class="c-head">
       <div><h3></h3><small>${t('السعر يبدأ من', 'Starts from')} ${base}${cur}</small></div>
-      <button type="button" class="cart-close" aria-label="${t('إغلاق', 'Close')}">✕</button>
+      <button type="button" class="cart-close">${t('رجوع ↩', '↩ Back')}</button>
     </header>
     <div class="c-body">
       ${free === null ? '' : `<div class="c-row">
@@ -292,7 +337,8 @@ function openCart(title, base) {
     update();
   };
   dlg.onclick = e => {
-    if (e.target === dlg || e.target.closest('.cart-close')) return dlg.close();
+    e.stopPropagation(); // عشان الكارت نفسه ما يتأثرش
+    if (e.target.closest('.cart-close')) return dlg.close();
     if (e.target.closest('.acct-open')) return window.fourU && window.fourU.open();
     if (e.target.closest('.link-see')) return openLink(t);
     if (e.target.closest('.qr-see')) return openQr(t, picked);
@@ -317,7 +363,7 @@ function openCart(title, base) {
     }
   };
   update();
-  dlg.showModal();
+  flipTo(card);
 }
 
 document.querySelector('.qr-glow')?.addEventListener('click', () => {
@@ -333,9 +379,18 @@ document.addEventListener('click', e => {
   const price = box && box.querySelector(link.classList.contains('pm-order') ? '.pm-price strong' : '.card-price strong');
   const base = price ? toNumber(price.textContent) : 0;
   if (!base) return; // لو القالب من غير سعر يفتح واتساب عادي
+  const title = new URL(link.href).searchParams.get('text');
+  let card = link.closest('.template-card');
+  if (!card) {
+    // الطلب من نافذة المعاينة: نقفلها ونلف كارت نفس التصميم
+    const same = [...document.querySelectorAll('.card-btn-order')].find(a => new URL(a.href).searchParams.get('text') === title);
+    card = same && same.closest('.template-card');
+    if (!card) return; // مش لاقيين الكارت: يفتح واتساب عادي
+    document.querySelector('.pm-close')?.click();
+  }
   e.preventDefault();
   e.stopPropagation();
-  openCart(new URL(link.href).searchParams.get('text'), base);
+  openCart(title, base, card);
 }, true);
 })();
 
