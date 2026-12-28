@@ -10,7 +10,7 @@
     ['terms.html', 'الشروط والأحكام', 'Terms & conditions'],
     ['privacy.html', 'سياسة الخصوصية', 'Privacy policy'],
     ['refund.html', 'سياسة الاسترجاع والتعديل', 'Refunds & changes'],
-    ['contact.html', 'كلمنا', 'Contact us']
+    ['contact.html', 'تواصل معنا', 'Contact us']
   ];
   const css = document.createElement('style');
   // البرواز الأزرق: بيظهر بس للي بيستخدم الكيبورد (Tab)
