@@ -4,7 +4,7 @@
   if (!head) return;
   const LINKS = [
     ['account.html', 'حسابي', 'My account'],
-    ['orders.html', 'مشترياتي', 'My orders'],
+    ['orders.html', 'أوردراتي', 'My orders'],
     ['about.html', 'من احنا', 'About us'],
     ['index.html#faq', 'الأسئلة الشائعة', 'FAQ'],
     ['terms.html', 'الشروط والأحكام', 'Terms & conditions'],
@@ -13,7 +13,16 @@
     ['contact.html', 'كلمنا', 'Contact us']
   ];
   const css = document.createElement('style');
-  css.textContent = `.hdr-tools{display:flex;flex:none;align-items:center;gap:10px;margin-inline-start:auto}
+  // البرواز الأزرق: بيظهر بس للي بيستخدم الكيبورد (Tab)
+  addEventListener('keydown', e => { if (e.key === 'Tab') document.documentElement.classList.add('kb'); });
+  addEventListener('pointerdown', () => document.documentElement.classList.remove('kb'));
+  css.textContent = `*{-webkit-tap-highlight-color:transparent}
+html:not(.kb) :is(button,a,summary,label,dialog,[role=button],[tabindex]):is(:focus,:focus-visible){outline:none!important}
+.social-link{justify-content:center}
+.social-link span{transform:none}
+.social-link svg{display:block}
+.cart-close,.pm-icon-btn{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.hdr-tools{display:flex;flex:none;align-items:center;gap:10px;margin-inline-start:auto}
 .hdr-tools .settings-wrap{display:flex;margin:0}
 .hdr-tools .settings-btn,.hdr-tools .menu-btn{display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin:0;box-sizing:border-box;line-height:1}
 .header .hdr-tools .settings-btn,.header .hdr-tools .settings-btn:hover{border:0;background:none;box-shadow:none;color:var(--text)}

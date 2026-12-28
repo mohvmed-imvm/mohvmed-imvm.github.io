@@ -19,7 +19,10 @@ flipCss.textContent = `.template-card.flipped,.template-card.turning{transform:n
 .template-card.flipped>:not(.cart-back){display:none!important}
 .cart.cart-back{display:flex;flex-direction:column;position:static;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:transparent}
 .cart-back .c-body{flex:1;min-height:0;max-height:none;overflow-y:auto}
-.cart-back .cart-close{flex:none;padding:7px 14px;border:1px solid var(--pink);border-radius:20px;color:var(--pink);font:inherit;font-size:13px}
+.cart-back .cart-close{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;background:transparent;color:var(--text)}
+.cart-back .c-body{overscroll-behavior:contain}
+body.cart-open .wa-float{display:none}
+.stepper button{display:inline-flex;align-items:center;justify-content:center;padding:0}
 html[dir=ltr] .cart-back .cart-close{order:-1}`;
 document.head.append(flipCss);
 
@@ -42,18 +45,32 @@ function turn(card, swap, done) {
 function unflip() {
   if (host) { host.classList.remove('flipped'); host.style.height = ''; }
   dlg.remove(); host = null; dlg.open = false;
+  document.body.classList.remove('cart-open');
 }
 function flipTo(card) {
   if (host === card) return;
   unflip(); // كارت واحد بس يبقى مقلوب
   host = card; dlg.open = true;
   // الكارت بيفضل بنفس طوله عشان الصفحة ما تنطّش
-  const h = Math.max(card.offsetHeight, Math.min(560, innerHeight - 90));
+  // طول الكارت على قد الشاشة تحت الهيدر، والسكرول جواه
+  const headH = document.querySelector('.header')?.offsetHeight || 0;
+  const h = Math.min(680, innerHeight - headH - 28);
   turn(card, () => {
     if (host !== card) return;
     card.style.height = h + 'px';
     card.classList.add('flipped'); card.append(dlg);
-  }, () => { if (host === card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  }, () => {
+    if (host !== card) return;
+    scrollTo({ top: card.getBoundingClientRect().top + scrollY - headH - 14, behavior: 'smooth' });
+    // تلميح إن فيه سكرول: ننزل شوية ونطلع
+    const body = dlg.querySelector('.c-body');
+    setTimeout(() => {
+      if (host !== card || body.scrollHeight <= body.clientHeight + 10) return;
+      body.scrollTo({ top: 80, behavior: 'smooth' });
+      setTimeout(() => body.scrollTo({ top: 0, behavior: 'smooth' }), 700);
+    }, 500);
+  });
+  document.body.classList.add('cart-open');
 }
 dlg.close = () => { const card = host; if (card) turn(card, () => { if (host === card) unflip(); }); };
 
@@ -233,12 +250,12 @@ function hintAccount(t) {
   if (!u) { box.hidden = true; return; }
   box.textContent = '';
   if (u.user()) {
-    box.textContent = t('الأوردر هيتسجل في مشترياتك تلقائي ✓', 'Your order will be saved to My Orders ✓');
+    box.textContent = t('الأوردر هيتسجل في أوردراتك تلقائي ✓', 'Your order will be saved to My Orders ✓');
   } else {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'acct-open';
     b.textContent = t('سجّل دخول', 'Log in');
-    box.append(t('عايز الأوردر يظهر في مشترياتك؟', 'Want this order in My Orders?'), b);
+    box.append(t('عايز الأوردر يظهر في أوردراتك؟', 'Want this order in My Orders?'), b);
   }
   box.hidden = false;
 }
@@ -289,12 +306,12 @@ function openCart(title, base, card) {
   dlg.innerHTML = `
     <header class="c-head">
       <div><h3></h3><small>${t('السعر يبدأ من', 'Starts from')} ${base}${cur}</small></div>
-      <button type="button" class="cart-close">${t('رجوع ↩', '↩ Back')}</button>
+      <button type="button" class="cart-close" aria-label="${t('رجوع', 'Back')}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     </header>
     <div class="c-body">
       ${free === null ? '' : `<div class="c-row">
         <div><span>${t('عدد الصور', 'Photos')}</span><small>${t(`فيه ${free} مجانًا، والزيادة بـ 15 للصورة`, `${free} included, then 15 each`)}</small></div>
-        <div class="stepper"><button type="button" data-step="-1">−</button><output id="cPhotos">${free}</output><button type="button" data-step="1">+</button></div>
+        <div class="stepper"><button type="button" data-step="-1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="cPhotos">${free}</output><button type="button" data-step="1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
       </div>`}
       ${row('cSong', t('أغنية', 'Song'), '', true)}
       ${row('cPass', t('باسوورد', 'Password'), pass ? t('مجاني', 'Free') : '+50')}
@@ -342,7 +359,7 @@ function openCart(title, base, card) {
     if (e.target.closest('.acct-open')) return window.fourU && window.fourU.open();
     if (e.target.closest('.link-see')) return openLink(t);
     if (e.target.closest('.qr-see')) return openQr(t, picked);
-    const step = e.target.dataset.step;
+    const step = e.target.closest('[data-step]')?.dataset.step;
     if (step) {
       $('cPhotos').textContent = Math.min(40, Math.max(0, photos() + Number(step)));
       update();

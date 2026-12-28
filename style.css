@@ -2370,3 +2370,25 @@ body.light-mode .card-price .offer strong { color: #b8246f; border-color: #b8246
   .header .nav a { flex-shrink:0; }
   .section, #top { scroll-margin-top:125px; }
 }
+
+/* ===== الأطراف على الشاشات الكبيرة ===== */
+main, html { overflow-x: clip; }
+.hero { overflow: visible; overflow-x: visible; }
+
+/* ===== المظهر الفاتح ===== */
+body.light-mode { --muted: #54485f; }
+body.light-mode .showcase { border-color: rgba(120,70,150,.18); background: #fff; box-shadow: 0 30px 70px rgba(110,70,140,.18); }
+body.light-mode .showcase-inner { background: radial-gradient(circle at 50% 30%, #ffd9ec, #f6ecff 60%, #fff8fc); border-color: rgba(120,70,150,.2); color: #2c1b3d; }
+body.light-mode .showcase-inner::before, body.light-mode .showcase-inner::after { border-color: rgba(120,70,150,.18); }
+body.light-mode .showcase-title, body.light-mode .showcase-kicker, body.light-mode .showcase-caption, body.light-mode .showcase-sparkle { color: #3a2150; text-shadow: none; }
+body.light-mode .floating-badge { background: rgba(255,255,255,.95); border-color: rgba(90,50,120,.16); color: #281c36; box-shadow: 0 12px 30px rgba(90,50,120,.16); }
+body.light-mode .floating-badge * { color: #3a2150; }
+body.light-mode .eyebrow { color: #7a5708; border-color: rgba(150,110,20,.35); background: rgba(232,190,90,.14); }
+body.light-mode .brand-name span { color: #8a6410; }
+body.light-mode .gradient-text { background-image: linear-gradient(90deg, #c2307a, #7a3fc0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+body.light-mode .hero-note, body.light-mode .nav a { color: #463a52; }
+body.light-mode .section-kicker, body.light-mode .section-count { color: #b8246f; opacity: 1; }
+body.light-mode .step > span, body.light-mode .step > strong, body.light-mode .step > small { color: #8a3fae; opacity: 1; }
+body.light-mode .feature-icon { color: #b8246f; }
+body.light-mode .footer, body.light-mode .footer a, body.light-mode .footer p, body.light-mode .footer-brand, body.light-mode .social-description { color: #463a52; opacity: 1; }
+body.light-mode .social-link, body.light-mode .social-link svg { color: #281c36; }

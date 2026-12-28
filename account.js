@@ -1,4 +1,4 @@
-/* حساب العميل + صفحة مشترياتي - 4U celebrations */
+/* حساب العميل + صفحة أوردراتي - 4U celebrations */
 (() => {
   const SB_URL = 'https://dgnigcvomzhpdfzccbem.supabase.co';
   const SB_KEY = 'sb_publishable_T74_kXAmaMD9sv08ux4yFA_lM90nzpr';
@@ -47,7 +47,7 @@
 .acct .skip{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
 .acct-hint{margin-top:10px;font-size:13px;color:var(--muted)}
 .acct-hint button{margin-inline-start:6px;background:none;border:0;color:var(--pink);font:inherit;text-decoration:underline;cursor:pointer}
-/* صفحة مشترياتي */
+/* صفحة أوردراتي */
 .o-hello{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
 .o-hello h2{margin:0;font-size:20px}
 .o-hello small{display:block;margin-top:4px;color:var(--muted);direction:ltr;text-align:start;overflow-wrap:anywhere}
@@ -93,14 +93,28 @@
 html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
 .ac-main{display:block;text-align:center;margin-top:18px}
 .ac-out{display:block;width:100%;margin-top:48px;padding:13px;border:0;border-radius:30px;background:#e5484d;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.o-badge.wait{border-color:#ffd166;color:#ffd166}
+.o-st{font-size:10px}
+.o-st.done i{background:var(--bg2);border-color:#4cd18a;color:#4cd18a}
+.o-st.done::before,.o-st.active::before{background:#4cd18a}
+.o-st.active i{background:var(--bg2);border-color:#ffd166;color:#ffd166;animation:oRing 1.4s ease-in-out infinite}
+.o-st.stop i{background:var(--bg2);border-color:#ff7a7a;color:#ff7a7a}
+.o-st.stop::before{background:#ff7a7a}
+@keyframes oRing{50%{box-shadow:0 0 0 6px rgba(255,209,102,.28)}}
+body.light-mode .o-st.active i{border-color:#c99000;color:#8a6100}
+body.light-mode .o-badge.wait{border-color:#8a6100;color:#8a6100}
+body.light-mode .o-badge.done{border-color:#14803f;color:#14803f}
+.o-cancel{display:block;width:100%;margin-top:14px;padding:11px;border:0;border-radius:30px;background:#e5484d;color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .o-det{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);white-space:pre-line;line-height:1.8;font-size:14px;color:var(--muted)}
 .o-total{margin-top:10px;font-weight:800}
 .o-msg{padding:20px;text-align:center;color:var(--muted)}
 /* رسالة جاري التجهيز */
-.o-banner{position:fixed;z-index:900;top:86px;inset-inline:12px;max-width:460px;margin-inline:auto;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--pink);background:var(--bg2);color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:14px;line-height:1.6}
+.o-banner{position:fixed;z-index:900;top:86px;inset-inline:12px;max-width:420px;margin-inline:auto;padding:14px 16px;border-radius:16px;border:1px solid var(--pink);background:var(--bg2);color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:14px;line-height:1.6;touch-action:pan-y;cursor:grab;user-select:none;animation:oNudge 2.6s ease-in-out .7s}
+.o-banner>div{padding-left:30px}
 .o-banner b{display:block}
-.o-banner a{flex:none;color:#1b1429;background:var(--pink);padding:8px 14px;border-radius:20px;font-weight:800;text-decoration:none}
-.o-banner button{flex:none;background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer}`;
+.o-banner a{display:block;width:max-content;margin:10px 0 0 auto;padding:8px 18px;border-radius:20px;background:var(--pink);color:#1b1429;font-weight:800;text-decoration:none}
+.o-banner button{position:absolute;top:8px;left:10px;width:30px;height:30px;padding:0;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer}
+@keyframes oNudge{45%,55%{transform:translateX(90px);opacity:.4}}`;
   document.head.append(css);
 
   /* ---------- الزراير اللي فوق ---------- */
@@ -113,7 +127,7 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
   };
   function renderHeaderBtn() {
     if (hb) hb.querySelector('span').textContent = user ? t('تسجيل الخروج', 'Log out') : t('تسجيل الدخول', 'Log in');
-    if (ob) ob.querySelector('span').textContent = t('مشترياتي', 'My orders');
+    if (ob) ob.querySelector('span').textContent = t('أوردراتي', 'My orders');
   }
   function toast(text) {
     const n = el('div', 'a-toast', text); n.setAttribute('role', 'status'); document.body.append(n);
@@ -315,13 +329,16 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
     drawDialog(); if (!dlg.open) dlg.showModal();
   }
 
-  /* ---------- صفحة مشترياتي ---------- */
+  /* ---------- صفحة أوردراتي ---------- */
   // الحالة: أي قيمة غير "تم التسليم" و"ملغي" بتظهر "جاري العمل عليه"
-  function statusInfo(raw) {
+  // 5 مراحل: تأكيد الأوردر (بتخلص لوحدها) ← تأكيد البيانات ← جاري العمل ← جاهز (انتظار تأكيد الحساب) ← تم التسليم
+  function statusInfo(raw, from) {
     const v = String(raw || '').trim();
-    if (/^(تم التسليم|delivered|done)$/i.test(v)) return { step: 3, text: t('تم التسليم ✓', 'Delivered ✓'), cls: 'done' };
-    if (/^(ملغي|ملغى|cancelled|canceled)$/i.test(v)) return { step: 0, text: t('ملغي', 'Cancelled'), cls: 'bad' };
-    return { step: 2, text: t('جاري العمل عليه', 'In progress'), cls: '' };
+    if (/^(تم التسليم|delivered|done)$/i.test(v)) return { step: 5, text: t('تم التسليم ✓', 'Delivered ✓'), cls: 'done' };
+    if (/^(ملغي|ملغى|cancelled|canceled)$/i.test(v)) return { step: from ? statusInfo(from).step : 2, text: t('ملغي', 'Cancelled'), cls: 'bad' };
+    if (/^(جاهز|ready|في انتظار (تأكيد|تاكيد) الحساب)$/i.test(v)) return { step: 4, text: t('في انتظار تأكيد الحساب', 'Awaiting payment confirmation'), cls: 'wait' };
+    if (!v || /^(قيد المراجعة|في انتظار (تأكيد|تاكيد) البيانات|pending)$/i.test(v)) return { step: 2, text: t('في انتظار تأكيد البيانات', 'Awaiting details confirmation'), cls: 'wait' };
+    return { step: 3, text: t('يتم العمل على أوردرك', 'We are working on your order'), cls: 'wait' };
   }
   // اسم الديزاين بس من غير "عايز اطلب ديزاين" أو "I want to order"
   const designName = line => String(line || '').replace(/^\s*(عايز\s+اطلب(\s+ديزاين)?|I want to order)\s*/i, '').trim();
@@ -333,7 +350,7 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
     if (!user) {
       const e = el('div', 'o-empty');
       e.append(el('div', 'o-ico', '🔒'), el('h2', '', t('سجّل دخول الأول', 'Log in first')),
-        el('p', '', t('لازم تسجّل دخول عشان مشترياتك تظهر هنا وتتابع حالة أوردرك.', 'Log in to see your orders and track their status.')));
+        el('p', '', t('لازم تسجّل دخول عشان أوردراتك تظهر هنا وتتابع حالة أوردرك.', 'Log in to see your orders and track their status.')));
       const b = el('button', 'o-btn', t('تسجيل الدخول', 'Log in')); b.type = 'button'; b.onclick = () => openLogin({ mode: 'in' });
       e.append(b); box.append(e); return;
     }
@@ -344,7 +361,7 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
     if (orders === null) return box.append(el('div', 'o-msg', t('بنحمّل أوردراتك...', 'Loading your orders...')));
     const stats = el('div', 'o-stats');
     const count = f => orders.filter(o => f(statusInfo(o.status))).length;
-    [[orders.length, t('كل الأوردرات', 'All orders')], [count(s => s.step === 2), t('جاري العمل عليها', 'In progress')], [count(s => s.step === 3), t('تم تسليمها', 'Delivered')]]
+    [[orders.length, t('كل الأوردرات', 'All orders')], [count(s => s.cls === 'wait'), t('لسه ما اتسلمتش', 'Open')], [count(s => s.cls === 'done'), t('تم تسليمها', 'Delivered')]]
       .forEach(([n, label]) => { const s = el('div', 'o-stat'); s.append(el('strong', '', String(n)), el('span', '', label)); stats.append(s); });
     box.append(stats);
     if (!orders.length) {
@@ -354,9 +371,9 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
       const a = el('a', 'o-btn', t('شوف الديزاينز', 'Browse designs')); a.href = 'index.html#templates';
       e.append(a); return box.append(e);
     }
-    const labels = [t('تم استلام الطلب', 'Order received'), t('جاري العمل عليه', 'In progress'), t('تم التسليم', 'Delivered')];
+    const labels = [t('تأكيد الأوردر', 'Order confirmed'), t('تأكيد البيانات', 'Details'), t('جاري العمل', 'In progress'), t('جاهز', 'Ready'), t('تم التسليم', 'Delivered')];
     orders.forEach(o => {
-      const st = statusInfo(o.status), lines = String(o.details || '').split('\n');
+      const st = statusInfo(o.status, o.cancelled_from), lines = String(o.details || '').split('\n');
       const row = el('div', 'o-row'), top = el('div', 'o-top'), name = el('div');
       name.append(el('div', 'o-name', designName(lines[0]) || t('أوردر', 'Order')),
         o.order_code ? el('div', 'o-date', t('رقم الطلب: ', 'Order ID: ') + o.order_code) : el('div'),
@@ -365,12 +382,14 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
       if (st.step) {
         const steps = el('div', 'o-steps');
         labels.forEach((l, i) => {
-          const s = el('div', 'o-st' + (i + 1 < st.step || st.step === 3 ? ' done' : i + 1 === st.step ? ' active' : ''));
-          s.append(el('i', '', i + 1 < st.step || st.step === 3 ? '✓' : String(i + 1)), l); steps.append(s);
+          const n = i + 1, passed = n < st.step || st.step === 5;
+          const state = passed ? ' done' : n === st.step ? (st.cls === 'bad' ? ' stop' : ' active') : '';
+          const s = el('div', 'o-st' + state);
+          s.append(el('i', '', passed ? '✓' : state === ' stop' ? '✕' : String(n)), l); steps.append(s);
         });
         row.append(steps);
       }
-      if (st.step === 3) {
+      if (st.step === 5 && st.cls === 'done') {
         const box = el('div', 'o-done');
         { const h4 = el('h4'); h4.append(gift(20), t('موقعك جاهز', 'Your site is ready')); box.append(h4); }
         const rw = (k, v) => { const r = el('div', 'rw'); r.append(el('span', '', k), el('strong', '', v)); box.append(r); };
@@ -388,26 +407,52 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
       }
       if (lines.length > 1) row.append(el('div', 'o-det', lines.slice(1).join('\n')));
       row.append(el('div', 'o-total', t('الإجمالي: ', 'Total: ') + o.total + t(' ج.م', ' EGP')));
+      if (st.step === 2 && st.cls !== 'bad') {
+        const c = el('button', 'o-cancel', t('إلغاء الأوردر', 'Cancel order')); c.type = 'button';
+        c.onclick = async () => {
+          // دوسة أولى للتأكيد، والتانية تلغي
+          if (!c.dataset.sure) { c.dataset.sure = '1'; c.textContent = t('متأكد؟ دوس تاني للإلغاء', 'Sure? Tap again'); return; }
+          c.disabled = true;
+          const { data, error } = await db.rpc('cancel_order', { p_id: o.id });
+          if (error || !data) { console.error('4U cancel:', error && error.message); c.disabled = false; c.textContent = t('مقدرناش نلغيه، كلمنا', 'Could not cancel, contact us'); return; }
+          loadOrders();
+        };
+        row.append(c);
+      }
       box.append(row);
     });
   }
 
   /* ---------- رسالة "جاري تجهيز أوردرك" في الموقع الرئيسي ---------- */
+  let bannerShown = false;
+  const closedByUser = () => { try { sessionStorage.setItem('4u-banner-closed', '1'); } catch (e) {} };
   function maybeBanner() {
-    if (onOrdersPage() || !user || !orders) return;
-    try { if (sessionStorage.getItem('4u-banner')) return; } catch (e) {}
-    const open = orders.filter(o => statusInfo(o.status).step === 2);
+    if (onOrdersPage() || !user || !orders || bannerShown) return;
+    try { if (sessionStorage.getItem('4u-banner-closed')) return; } catch (e) {}
+    const open = orders.filter(o => statusInfo(o.status).cls === 'wait');
     if (!open.length) return;
-    try { sessionStorage.setItem('4u-banner', '1'); } catch (e) {}
     const name = designName(String(open[0].details || '').split('\n')[0]);
+    showBanner(t('بنجهّز أوردرك دلوقتي', 'We are preparing your order'),
+      open.length > 1 ? t(`عندك ${open.length} أوردرات جاري العمل عليها.`, `You have ${open.length} orders in progress.`) : name);
+  }
+  function showBanner(title, body) {
+    bannerShown = true;
+    document.querySelectorAll('.o-banner').forEach(n => n.remove());
     const b = el('div', 'o-banner'), txt = el('div');
-    const bt = el('b'); bt.append(gift(18), t('بنجهّز أوردرك دلوقتي', 'We are preparing your order'));
-    txt.append(bt,
-      document.createTextNode(open.length > 1 ? t(`عندك ${open.length} أوردرات جاري العمل عليها.`, `You have ${open.length} orders in progress.`) : name));
-    const a = el('a', '', t('مشترياتي', 'My orders')); a.href = 'orders.html';
-    const x = el('button', '', '✕'); x.type = 'button'; x.setAttribute('aria-label', t('إغلاق', 'Close')); x.onclick = () => b.remove();
-    b.append(txt, a, x); document.body.append(b);
-    setTimeout(() => b.remove(), 15000);
+    const bt = el('b'); bt.append(gift(18), title);
+    txt.append(bt, document.createTextNode(body));
+    const a = el('a', '', t('أوردراتي', 'My orders')); a.href = 'orders.html';
+    const x = el('button', '', '✕'); x.type = 'button'; x.setAttribute('aria-label', t('إغلاق', 'Close')); x.onclick = () => { closedByUser(); b.remove(); };
+    b.append(txt); if (user) b.append(a); b.append(x); document.body.append(b);
+    // سحب يمين أو شمال بيمسح الرسالة
+    let from = null, dx = 0;
+    b.onpointerdown = e => { if (e.target.closest('a,button')) return; from = e.clientX; dx = 0; b.style.animation = 'none'; b.style.transition = 'none'; b.setPointerCapture(e.pointerId); };
+    b.onpointermove = e => { if (from === null) return; dx = e.clientX - from; b.style.transform = `translateX(${dx}px)`; b.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 260)); };
+    b.onpointerup = b.onpointercancel = () => {
+      if (from === null) return; from = null; b.style.transition = 'transform .25s, opacity .25s';
+      if (Math.abs(dx) > 80) { closedByUser(); b.style.transform = `translateX(${Math.sign(dx) * 500}px)`; b.style.opacity = '0'; setTimeout(() => b.remove(), 250); }
+      else { b.style.transform = ''; b.style.opacity = ''; }
+    };
   }
 
   async function loadOrders() {
@@ -539,7 +584,7 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
     const n = orders ? orders.length : null;
     field(t('الأوردرات', 'Orders'), n === null ? t('بنشوف...', 'Checking...') : n ? t(`${n} أوردر على حسابك`, `${n} order(s)`) : t('مفيش أوردرات لسه', 'No orders yet'));
     if (n !== null) {
-      const a = el('a', 'o-btn ac-main', n ? t('مشترياتي', 'My orders') : t('اعمل أوردر', 'Place an order'));
+      const a = el('a', 'o-btn ac-main', n ? t('أوردراتي', 'My orders') : t('اعمل أوردر', 'Place an order'));
       a.href = n ? 'orders.html' : 'index.html#templates'; box.append(a);
     }
     box.append(btn('ac-out', t('تسجيل الخروج', 'Log out'), () => openLogout()));
@@ -566,7 +611,16 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
     fetch(`${SB_URL}/rest/v1/rpc/new_client_id`, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: '{}' })
       .then(r => (r.ok ? r.json() : null)).then(n => { if (n && !clientId) keepClientId(n); }).catch(() => {});
   }
+  // لما العميل يرجع من الواتساب الرسالة بتعيد حركة السحب
+  document.addEventListener('visibilitychange', () => {
+    const b = document.querySelector('.o-banner');
+    if (document.hidden || !b) return;
+    b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
+  });
   function save(details, total, code) {
+    try { sessionStorage.removeItem('4u-banner-closed'); } catch (e) {}
+    showBanner(t('أوردرك اتسجل، وبنجهّزه', 'Your order is in'),
+      designName(String(details).split('\n')[0]) + (code ? ' · ' + code : ''));
     const headers = { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
     if (user && token) headers.Authorization = 'Bearer ' + token;
     const body = { details, total }; if (code) body.order_code = code; if (clientId) body.client_id = clientId;
@@ -599,7 +653,7 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
           return;
         }
         let skipped = false; try { skipped = !!sessionStorage.getItem('4u-skip-login'); } catch (e) {}
-        if (!skipped) setTimeout(() => openLogin({ mode: 'up', skip: true, note: t('اعمل حساب عشان تتابع أوردراتك في صفحة مشترياتي.', 'Create an account to track your orders on the My Orders page.') }), 1200);
+        if (!skipped) setTimeout(() => openLogin({ mode: 'up', skip: true, note: t('اعمل حساب عشان تتابع أوردراتك في صفحة أوردراتي.', 'Create an account to track your orders on the My Orders page.') }), 1200);
       });
     });
   };
