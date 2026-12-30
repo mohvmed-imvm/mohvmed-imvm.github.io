@@ -104,7 +104,11 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
 body.light-mode .o-st.active i{border-color:#c99000;color:#8a6100}
 .o-steps{padding:8px 0 2px;overflow:visible}
 .o-st{min-width:0;line-height:1.5}
-.o-st i{box-sizing:border-box;width:26px;height:26px;line-height:22px;z-index:2;transform:translateZ(0)}
+.o-st i{box-sizing:border-box;width:26px;height:26px;line-height:22px;z-index:2}
+.o-st.active i{box-shadow:none;animation:none}
+.o-st.active i::after{content:'';position:absolute;inset:-7px;border:5px solid rgba(255,209,102,.3);border-radius:50%;animation:oRingSoft 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes oRingSoft{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.o-st.active i::after{animation:none}}
 .o-st+.o-st::before{top:12px;inset-inline-start:calc(-50% + 15px);width:calc(100% - 30px)}
 body.light-mode .o-badge.wait{border-color:#8a6100;color:#8a6100}
 body.light-mode .o-badge.done{border-color:#14803f;color:#14803f}
