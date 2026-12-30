@@ -58,7 +58,7 @@ const templates = [
     isNew: true,
     category: "Newyear",
     price: 250,
-    discount:15,
+    discount: 20,
     emoji: "❄️",
     miniBrand: "NEW YEAR",
     previewTitle: "Golden Midnight",
