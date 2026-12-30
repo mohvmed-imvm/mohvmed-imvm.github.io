@@ -54,6 +54,29 @@ const CATEGORIES = {
 
 const templates = [
   {
+    id: "golden-midnight",
+    isNew: true,
+    category: "Newyear",
+    price: 250,
+    discount:15,
+    emoji: "❄️",
+    miniBrand: "NEW YEAR",
+    previewTitle: "Golden Midnight",
+    previewCaption: "A night to remember",
+    theme: "theme-anniversary-5",
+    url: "https://4ucelebrations.com/Golden-Midnight/",
+    ar: {
+      title: "Golden Midnight",
+      description: "ديزاين دهبي رومانسي لراس السنه، عد تنازلي للسنه الجديده، باسوورد، جواب فيه مسدج كبيره بتوقيع، كتاب فيه صوركم، اغنيه، وامنيه في ف الاخر بتطلع مصباح<br> الديزاين فيه 3 صور مجانيين",
+      type: "مناسبة خاصة"
+    },
+    en: {
+      title: "Golden Midnight",
+      description: "An elegant golden New Year design: a countdown to the new year, a letter, your photo memories, a song and a wish at the end ❤️<br> Includes 3 free photos.",
+      type: "Special occasion"
+    }
+  },
+  {
     id: "christmas-tree",
     isNew: true,
     category: "Newyear",
