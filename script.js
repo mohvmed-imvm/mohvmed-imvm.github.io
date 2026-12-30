@@ -65,6 +65,7 @@ const templates = [
     previewCaption: "A night to remember",
     theme: "theme-anniversary-5",
     url: "https://4ucelebrations.com/Golden-Midnight/",
+    note: { ar: "باسوورد الموديل: 2027", en: "Preview password: 2027" },
     ar: {
       title: "Golden Midnight",
       description: "ديزاين دهبي رومانسي لراس السنه، عد تنازلي للسنه الجديده، باسوورد، جواب فيه مسدج كبيره بتوقيع، كتاب فيه صوركم، اغنيه، وامنيه في ف الاخر بتطلع مصباح<br> الديزاين فيه 3 صور مجانيين",
