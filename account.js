@@ -102,6 +102,10 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
 .o-st.stop::before{background:#ff7a7a}
 @keyframes oRing{50%{box-shadow:0 0 0 6px rgba(255,209,102,.28)}}
 body.light-mode .o-st.active i{border-color:#c99000;color:#8a6100}
+.o-steps{padding:8px 0 2px;overflow:visible}
+.o-st{min-width:0;line-height:1.5}
+.o-st i{box-sizing:border-box;width:26px;height:26px;line-height:22px;z-index:2;transform:translateZ(0)}
+.o-st+.o-st::before{top:12px;inset-inline-start:calc(-50% + 15px);width:calc(100% - 30px)}
 body.light-mode .o-badge.wait{border-color:#8a6100;color:#8a6100}
 body.light-mode .o-badge.done{border-color:#14803f;color:#14803f}
 .o-cancel{display:block;width:100%;margin-top:14px;padding:11px;border:0;border-radius:30px;background:#e5484d;color:#fff;font:inherit;font-weight:800;cursor:pointer}
@@ -376,7 +380,7 @@ body.light-mode .o-badge.done{border-color:#14803f;color:#14803f}
       const st = statusInfo(o.status, o.cancelled_from), lines = String(o.details || '').split('\n');
       const row = el('div', 'o-row'), top = el('div', 'o-top'), name = el('div');
       name.append(el('div', 'o-name', designName(lines[0]) || t('أوردر', 'Order')),
-        o.order_code ? el('div', 'o-date', t('رقم الطلب: ', 'Order ID: ') + o.order_code) : el('div'),
+        o.order_code ? (() => { const d = el('div', 'o-date', t('رقم الطلب: ', 'Order ID: ')), c = el('bdi', '', o.order_code); c.style.whiteSpace = 'nowrap'; d.append(c); return d; })() : el('div'),
         el('div', 'o-date', new Date(o.created_at).toLocaleDateString(isEn() ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'long', year: 'numeric' })));
       top.append(name, el('span', 'o-badge ' + st.cls, st.text)); row.append(top);
       if (st.step) {
@@ -589,6 +593,30 @@ body.light-mode .o-badge.done{border-color:#14803f;color:#14803f}
     }
     box.append(btn('ac-out', t('تسجيل الخروج', 'Log out'), () => openLogout()));
   }
+  /* ---------- تحديث تلقائي ---------- */
+  // كل 7 ثواني والصفحة مفتوحة قدام العميل، ومبيعيدش الرسم إلا لو فيه حاجة اتغيّرت فعلًا
+  let busy = false;
+  async function refresh() {
+    if (busy || !db || document.hidden) return;
+    busy = true;
+    try {
+      if (user) {
+        const { data, error } = await db.from('my_orders').select('*').order('created_at', { ascending: false });
+        if (!error && JSON.stringify(data) !== JSON.stringify(orders)) {
+          orders = data; loadError = false; renderAll();
+          if (!data.some(o => statusInfo(o.status).cls === 'wait')) document.querySelectorAll('.o-banner').forEach(n => n.remove());
+        }
+      }
+      if (rvBox && !rvBox.contains(document.activeElement)) {
+        const { data, error } = await db.from('reviews').select('id,display_name,body,stars,created_at').order('created_at', { ascending: false }).limit(30);
+        if (!error && !rvText && JSON.stringify(data) !== JSON.stringify(reviews)) { reviews = data; renderReviews(); }
+      }
+    } catch (e) {} finally { busy = false; }
+  }
+  setInterval(refresh, 7000);
+  document.addEventListener('visibilitychange', refresh);
+  addEventListener('online', refresh);
+
   function renderAll() { renderAccount(); renderHeaderBtn(); renderOrders(); }
 
   /* ---------- تسجيل الأوردر (بيتبعت وانت بتفتح الواتساب) ---------- */
@@ -659,7 +687,7 @@ body.light-mode .o-badge.done{border-color:#14803f;color:#14803f}
   };
   document.head.append(lib);
   renderAll();
-  addEventListener('focus', () => { if (user) loadOrders(); });
+  addEventListener('focus', refresh);
   renderReviews();
   new MutationObserver(() => { renderAll(); renderReviews(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
