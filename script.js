@@ -58,17 +58,16 @@ const templates = [
     isNew: true,
     category: "Newyear",
     price: 250,
-    discount: 20,
-    emoji: "❄️",
+    discount: 40,
+    emoji: "✨",
     miniBrand: "NEW YEAR",
     previewTitle: "Golden Midnight",
     previewCaption: "A night to remember",
     theme: "theme-anniversary-5",
     url: "https://4ucelebrations.com/Golden-Midnight/",
-    note: { ar: "باسوورد الموديل: 2027", en: "Preview password: 2027" },
     ar: {
       title: "Golden Midnight",
-      description: "ديزاين دهبي رومانسي لراس السنه، عد تنازلي للسنه الجديده، باسوورد، جواب فيه مسدج كبيره بتوقيع، كتاب فيه صوركم، اغنيه، وامنيه في ف الاخر بتطلع مصباح<br> الديزاين فيه 3 صور مجانيين",
+      description: "ديزاين دهبي فخم لراس السنه، عداد تنازلي للسنه الجديده، جواب، ألبوم صوركم، اغنيه، وامنيه في الآخر❤️<br> الديزاين فيه 3 صور مجانيين",
       type: "مناسبة خاصة"
     },
     en: {
@@ -83,7 +82,7 @@ const templates = [
     category: "Newyear",
     price: 300,
     emoji: "🎂",
-    discount: 30,
+    discount: 50,
     miniBrand: "HAPPY BIRTHDAY",
     previewTitle: "Make a wish",
     previewCaption: "A little magic just for you",
@@ -105,8 +104,8 @@ const templates = [
     id: "christmas-letter",
     isNew: true,
     category: "Newyear",
-    price: 255,
-    discount: 25,
+    price: 250,
+    discount: 40,
     emoji: "🎂",
     miniBrand: "HAPPY BIRTHDAY",
     previewTitle: "Make a wish",
@@ -131,6 +130,7 @@ const templates = [
     category: "Newyear",
     price: 250,
     oldPrice: 300,
+    discount: 40,
     emoji: "❄️",
     miniBrand: "NEW YEAR",
     previewTitle: "Happy New Year",
@@ -154,6 +154,7 @@ const templates = [
     category: "Newyear",
     price: 200,
     oldPrice: 250,
+    discount: 25,
     emoji: "🎂",
     miniBrand: "HAPPY BIRTHDAY",
     previewTitle: "Make a wish",
@@ -176,6 +177,7 @@ const templates = [
     id: "letter-password",
     category: "birthday",
     price: 250,
+    discount: 40,
     emoji: "🎂",
     miniBrand: "HAPPY BIRTHDAY",
     previewTitle: "It's your day",
@@ -1491,15 +1493,27 @@ observeReveals();
       "Browse the designs and choose the one you like."
     ],
     [
-      "اكد الاوردر",
+      "راجع الاوردر وشوف الاضافات",
       "Send the details",
-      "بعد ما تختار الديزاين تدوس اطلب وراجع الاوردر بتاعك معانا.",
+      "بعد ما تختار الديزاين دوس اطلب واختار عدد الصور وعايز تضيف حاجه ولا لا.",
       "After choosing a design, tap Order and review your order with us."
     ],
     [
-      "استلم هديتك",
+      "أكد الاوردر",
       "Receive your gift",
-      "الاوردر بيخلص خلال ربع ساعه من تاكيد الاوردر بعد ما تبعتلنا الداتا وبتقدر تشوفه بنفسك لمده 3 دقايق وبيتقفل مؤقتا لحد ما تكمل الحساب.",
+      "دوس اكد الاوردر هينقلك ع الواتساب اوتوماتيك لشاتنا ابعتلنا المسدج المكتوبه جاهزه.",
+      "Your order is finished within 15 minutes of confirming it and sending us your details. You can view it yourself for 3 minutes, then it is paused until you complete the payment."
+    ],
+    [
+      "تاكيد البيانات",
+      "Receive your gift",
+      "بعد ما تبعتلنا المسدج الجاهزه بتبعتلنا الداتا ال هتحطها ف السايت من صور واغنيه ومسدج وباسوورد وكمان اسمك واسم الشخص ال هتديله الهديه. ",
+      "Your order is finished within 15 minutes of confirming it and sending us your details. You can view it yourself for 3 minutes, then it is paused until you complete the payment."
+    ],
+    [
+      "استلام الويبسايت",
+      "Receive your gift",
+      "بعد ما تبعتلنا الداتا بنسلمك السايت ف خلال ربع ساعه وبيكون في مده معاينه 3 دقايق وبعدها السايت بتاعك بيقفل مؤقتا لحين تاكيد الحساب.",
       "Your order is finished within 15 minutes of confirming it and sending us your details. You can view it yourself for 3 minutes, then it is paused until you complete the payment."
     ]
   ];

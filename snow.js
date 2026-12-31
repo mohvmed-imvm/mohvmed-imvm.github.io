@@ -36,7 +36,7 @@
   addEventListener('resize', resize); resize();
 
   // الكروت والزراير: التلج مش بيترسم فوق مكانها، فيبان إنه وراها
-  const SOLID = '.sf label,.header,.template-card,.addon,.price-box,.price-base,.feature,.step,.faq,.qr-box,.showcase,.floating-badge,.contact-banner,.footer,.btn,.filter-btn,.price-tag,.social-section a,.rv-card,img';
+  const SOLID = '.ny-btn,.sf label,.header,.template-card,.addon,.price-box,.price-base,.feature,.step,.faq,.qr-box,.showcase,.floating-badge,.contact-banner,.footer,.btn,.filter-btn,.price-tag,.social-section a,.rv-card,img';
   let solid = [];
   const findSolid = () => { solid = document.querySelectorAll(SOLID); };
   addEventListener('load', findSolid); findSolid();

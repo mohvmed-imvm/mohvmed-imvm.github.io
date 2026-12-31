@@ -1,3 +1,5 @@
+// الشكل الجديد (امسح السطرين دول لو عايز ترجّع الشكل القديم)
+document.head.append(Object.assign(document.createElement('script'), { src: 'theme.js' }));
 /* قايمة ☰ الجانبية: بتخرج من الشمال بطول الشاشة */
 (() => {
   const head = document.querySelector('.header .header-inner');

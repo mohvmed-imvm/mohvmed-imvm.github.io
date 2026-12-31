@@ -44,7 +44,7 @@
 
   const css = document.createElement('style');
   css.textContent = `.sf{display:flex;gap:8px;max-width:560px;margin:0 auto 12px}
-.sf label{display:flex;align-items:center;gap:8px;box-sizing:border-box;height:40px;min-width:0;padding:0 14px;border:1px solid rgba(255,142,203,.35);border-radius:12px;color:var(--muted);transition:border-color .2s}
+.sf label{display:flex;align-items:center;gap:8px;box-sizing:border-box;height:40px;min-width:0;padding:0 14px;border:1px solid rgba(237,160,182,.35);border-radius:12px;color:var(--muted);transition:border-color .2s}
 .sf label:focus-within{border-color:var(--pink)}
 .sf input{width:100%;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;color:var(--text);font:inherit;font-size:16px}
 .sf input::placeholder{color:var(--muted);font-size:13px}
@@ -55,33 +55,33 @@
 #filters{display:flex;flex-wrap:nowrap;justify-content:safe center;gap:6px;max-width:100%;margin:0 0 20px;padding:2px 0;overflow-x:auto;scrollbar-width:none}
 #filters::-webkit-scrollbar{display:none}
 #filters .filter-btn{flex:none;min-height:0;padding:6px 13px;border:1px solid var(--line);border-radius:20px;background:transparent;box-shadow:none;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
-#filters .filter-btn.active{border-color:var(--pink);background:rgba(255,142,203,.12);color:var(--text)}
+#filters .filter-btn.active{border-color:var(--pink);background:rgba(237,160,182,.12);color:var(--text)}
 #filters .filter-btn[data-filter=all]{display:none}
 .sf-note{margin:0 0 14px;text-align:center;color:var(--muted);font-size:13px}
 .sf-note:empty{display:none}
 .template-card.sf-hide{display:none!important}
 /* الشكل والحركة */
-.sf label{height:46px;border:1px solid transparent;border-radius:16px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,rgba(255,142,203,.7),rgba(183,156,255,.35),rgba(255,142,203,.15)) border-box;box-shadow:0 6px 20px rgba(0,0,0,.14);transition:transform .25s,box-shadow .25s;animation:sfIn .6s cubic-bezier(.2,.8,.3,1) both}
+.sf label{height:46px;border:1px solid transparent;border-radius:16px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,rgba(237,160,182,.7),rgba(183,180,231,.35),rgba(237,160,182,.15)) border-box;box-shadow:0 6px 20px rgba(0,0,0,.14);transition:transform .25s,box-shadow .25s;animation:sfIn .6s cubic-bezier(.2,.8,.3,1) both}
 .sf .sf-pw{animation-delay:.08s}
-.sf label:focus-within{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(255,142,203,.18),0 10px 26px rgba(255,142,203,.22)}
+.sf label:focus-within{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(237,160,182,.18),0 10px 26px rgba(237,160,182,.22)}
 .sf label svg{transition:transform .3s,color .3s}
 .sf label:focus-within>svg{color:var(--pink);transform:rotate(-12deg) scale(1.15)}
 .sf input::-webkit-search-cancel-button{display:none}
-.sf .sf-x{display:flex;flex:none;align-items:center;justify-content:center;width:22px;height:22px;margin-inline-end:-6px;padding:0;border:0;border-radius:50%;background:rgba(255,142,203,.18);color:var(--pink);cursor:pointer;animation:sfPop .25s ease both}
+.sf .sf-x{display:flex;flex:none;align-items:center;justify-content:center;width:22px;height:22px;margin-inline-end:-6px;padding:0;border:0;border-radius:50%;background:rgba(237,160,182,.18);color:var(--pink);cursor:pointer;animation:sfPop .25s ease both}
 .sf .sf-x[hidden]{display:none}
 .sf .sf-pw{flex-basis:128px;gap:6px;padding:0 12px}
 #filters .filter-btn{transition:transform .2s,background .25s,color .25s,border-color .25s}
 #filters .filter-btn:hover{transform:translateY(-2px);border-color:var(--pink);color:var(--text)}
 #filters .filter-btn:active{transform:scale(.94)}
-#filters .filter-btn.active{border-color:transparent;background:linear-gradient(120deg,#ff8ecb,#c9a0ff);color:#1b1429;animation:sfPop .35s ease}
+#filters .filter-btn.active{border-color:transparent;background:linear-gradient(120deg,#eda0b6,#bab7e8);color:#141d29;animation:sfPop .35s ease}
 .template-card.sf-in{animation:sfIn .45s cubic-bezier(.2,.8,.3,1) both}
 /* شفافين: لون بيتحرك وراهم، ولما العميل يكتب نور بيلف حوالين الإطار */
 @property --sfa{syntax:'<angle>';inherits:false;initial-value:0deg}
-.sf label{position:relative;background:transparent;border:1px solid rgba(255,142,203,.3);box-shadow:none}
-.sf label:focus-within{border-color:rgba(255,142,203,.3);box-shadow:none;transform:none}
-.sf label::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:16px;background:linear-gradient(90deg,#ff8fbd, #ffb0cf, #ffc2d9, #e8b5e8, #ff9fc8);background-size:300% 100%;filter:blur(10px);opacity:.2;animation:sfFlow 10s linear infinite;transition:opacity .35s;pointer-events:none}
+.sf label{position:relative;background:transparent;border:1px solid rgba(237,160,182,.3);box-shadow:none}
+.sf label:focus-within{border-color:rgba(237,160,182,.3);box-shadow:none;transform:none}
+.sf label::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:16px;background:linear-gradient(90deg,#eda1b6, #f2baca, #f2baca, #e8b5c3, #f0aec1);background-size:300% 100%;filter:blur(10px);opacity:.2;animation:sfFlow 10s linear infinite;transition:opacity .35s;pointer-events:none}
 .sf label:focus-within::before{opacity:0}
-.sf label::after{content:'';position:absolute;inset:-1px;padding:1.5px;border-radius:16px;background:conic-gradient(from var(--sfa),transparent 0 60%,rgba(255,142,203,.85) 82%,rgba(201,160,255,.6) 93%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.sf label::after{content:'';position:absolute;inset:-1px;padding:1.5px;border-radius:16px;background:conic-gradient(from var(--sfa),transparent 0 60%,rgba(237,160,182,.85) 82%,rgba(186,183,232,.6) 93%,transparent);-webkit-mask:linear-gradient(#000000 0 0) content-box,linear-gradient(#000000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
 .sf label:focus-within::after{opacity:1;animation:sfSpin 3.5s linear infinite}
 @keyframes sfFlow{to{background-position:300% 0}}
 @keyframes sfSpin{to{--sfa:360deg}}

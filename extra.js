@@ -100,13 +100,13 @@ const QR_NAMES = [['فيونكة', 'Bow'], ['قلوب', 'Hearts'], ['ناعم', 
 let qrPick = null;
 // الأشكال: لون الكود، الخلفية، شكل النقط، الرسمة اللي في النص
 const STYLES = [
-  { fg:'#b8246f', bg:'#ffffff', dot:'circle', icon:'bow' },
-  { fg:'#a81d5d', bg:'#fff0f7', dot:'heart', icon:'heart' },
-  { fg:'#8a2a86', bg:'#ffffff', dot:'round', icon:'bow' },
-  { fg:'#c02670', bg:'#ffffff', dot:'circle', icon:'heart', frame:'#ff8ecb' },
+  { fg:'#b8244e', bg:'#ffffff', dot:'circle', icon:'bow' },
+  { fg:'#b4224c', bg:'#fff0f7', dot:'heart', icon:'heart' },
+  { fg:'#a43252', bg:'#ffffff', dot:'round', icon:'bow' },
+  { fg:'#c02652', bg:'#ffffff', dot:'circle', icon:'heart', frame:'#eda0b6' },
   // الاسم جوه الكود
-  { fg:'#b8246f', bg:'#ffffff', dot:'circle', icon:'names' },
-  { fg:'#a81d5d', bg:'#fff0f7', dot:'heart', icon:'names' }
+  { fg:'#b8244e', bg:'#ffffff', dot:'circle', icon:'names' },
+  { fg:'#b4224c', bg:'#fff0f7', dot:'heart', icon:'names' }
 ];
 
 function heart(x, cx, cy, s) {
@@ -118,7 +118,7 @@ function heart(x, cx, cy, s) {
 }
 function bow(x, cx, cy, s) {
   x.lineJoin = 'round'; x.lineWidth = s * .06;
-  x.fillStyle = '#ff6fb5'; x.strokeStyle = '#a81d5d';
+  x.fillStyle = '#e886a2'; x.strokeStyle = '#b4224c';
   const shape = pts => {
     x.beginPath(); x.moveTo(cx + pts[0] * s, cy + pts[1] * s);
     for (let i = 2; i < pts.length; i += 6)
@@ -174,14 +174,14 @@ function draw(qr, st, name) {
     const step = Math.min(88, 260 / lines.length);
     lines.forEach((t, i) => {
       x.font = 'bold ' + (t === '&' ? step * .8 : step * .9) + 'px Tahoma, sans-serif';
-      x.fillStyle = t === '&' ? '#ff6fb5' : st.fg;
+      x.fillStyle = t === '&' ? '#e886a2' : st.fg;
       x.fillText(t, mc, mc + (i - (lines.length - 1) / 2) * step, 360);
     });
     return c.toDataURL('image/png');
   }
   x.beginPath(); x.arc(mc, mc, 115, 0, 7); x.fillStyle = st.bg; x.fill();
   if (st.icon === 'bow') bow(x, mc, mc - 8, 195);
-  else { x.fillStyle = '#ff6fb5'; heart(x, mc, mc, 170); }
+  else { x.fillStyle = '#e886a2'; heart(x, mc, mc, 170); }
   if (name) {
     x.fillStyle = st.fg; x.textAlign = 'center'; x.direction = 'rtl';
     x.font = 'bold 72px Tahoma, sans-serif';
@@ -212,8 +212,8 @@ css.textContent = `.qr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap
 .qr-grid button[aria-pressed=true]{border-color:var(--pink)}
 .qr-grid img{display:block;width:100%;border-radius:6px;margin-bottom:4px}
 .qr-see{margin-top:8px;padding:6px 12px;background:none;border:1px solid var(--pink);border-radius:20px;color:var(--pink);font:inherit;cursor:pointer}
-.qr-glow{margin-top:14px;padding:12px 28px;border:0;border-radius:30px;font:inherit;font-weight:700;color:#100c1c;cursor:pointer;background:#ff8ecb;animation:qrPulse 1.6s ease-in-out infinite}
-@keyframes qrPulse{0%,100%{box-shadow:0 0 0 #ff8ecb;filter:brightness(.8)}50%{box-shadow:0 0 22px #ff8ecb;filter:brightness(1.1)}}
+.qr-glow{margin-top:14px;padding:12px 28px;border:0;border-radius:30px;font:inherit;font-weight:700;color:#0c131c;cursor:pointer;background:#eda0b6;animation:qrPulse 1.6s ease-in-out infinite}
+@keyframes qrPulse{0%,100%{box-shadow:0 0 0 #eda0b6;filter:brightness(.8)}50%{box-shadow:0 0 22px #eda0b6;filter:brightness(1.1)}}
 @media (prefers-reduced-motion:reduce){.qr-glow{animation:none}}`;
 document.head.append(css);
 const qrDlg = document.createElement('dialog');
@@ -267,16 +267,16 @@ window.addEventListener('fouru-auth', () => {
 // عندك صور حقيقية؟ ارفعها جنب الموقع واكتب أساميها هنا، مثلًا ['link1.jpg', 'link2.jpg']
 const LINK_IMAGES = ['link1.jpg', 'link2.jpg', 'link3.jpg' , 'link4.jpg', 'link5.jpg', 'link6.jpg'];
 const LINK_SAMPLES = [
-  { icon: '♡', ar: 'هدية ليكي ♡', en: 'A gift for you ♡', bg: 'linear-gradient(135deg,#ff8ecb,#ffc4e1)' },
-  { icon: '✦', ar: 'Ahmed & Sara', en: 'Ahmed & Sara', bg: 'linear-gradient(135deg,#2a1c48,#7b4fa8)' },
-  { icon: '❀', ar: 'كل سنة وانت طيب', en: 'Happy birthday', bg: 'linear-gradient(135deg,#ffd9a0,#ff9fb2)' }
+  { icon: '♡', ar: 'هدية ليكي ♡', en: 'A gift for you ♡', bg: 'linear-gradient(135deg,#eda0b6,#f2baca)' },
+  { icon: '✦', ar: 'Ahmed & Sara', en: 'Ahmed & Sara', bg: 'linear-gradient(135deg,#1f2f45,#554fa8)' },
+  { icon: '❀', ar: 'كل سنة وانت طيب', en: 'Happy birthday', bg: 'linear-gradient(135deg,#edccb2,#f0aec1)' }
 ];
 const linkCss = document.createElement('style');
-linkCss.textContent = `.lk{margin-top:12px;padding:6px;border-radius:14px;background:#dcf8c6;color:#111;text-align:start}
-.lk-img{display:flex;align-items:center;justify-content:center;height:130px;border-radius:10px;color:#fff;font-size:54px;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+linkCss.textContent = `.lk{margin-top:12px;padding:6px;border-radius:14px;background:#dcf8c6;color:#111111;text-align:start}
+.lk-img{display:flex;align-items:center;justify-content:center;height:130px;border-radius:10px;color:#ffffff;font-size:54px;text-shadow:0 2px 8px rgba(0,0,0,.25)}
 .lk-txt{padding:8px 6px 4px;line-height:1.6}
 .lk-txt b{display:block;font-size:14px}
-.lk-txt small{display:block;color:#667;font-size:11px;direction:ltr;text-align:start}
+.lk-txt small{display:block;color:#666677;font-size:11px;direction:ltr;text-align:start}
 .lk-pic{display:block;width:100%;margin-top:12px;border-radius:14px}`;
 document.head.append(linkCss);
 const linkDlg = document.createElement('dialog');
@@ -417,8 +417,8 @@ document.addEventListener('click', e => {
   if (!nav) return;
   const css = document.createElement('style');
   css.textContent = `@media (max-width:620px){
-.header .nav.more-rtl{-webkit-mask-image:linear-gradient(to right,transparent,#000 44px);mask-image:linear-gradient(to right,transparent,#000 44px)}
-.header .nav.more-ltr{-webkit-mask-image:linear-gradient(to left,transparent,#000 44px);mask-image:linear-gradient(to left,transparent,#000 44px)}}`;
+.header .nav.more-rtl{-webkit-mask-image:linear-gradient(to right,transparent,#000000 44px);mask-image:linear-gradient(to right,transparent,#000000 44px)}
+.header .nav.more-ltr{-webkit-mask-image:linear-gradient(to left,transparent,#000000 44px);mask-image:linear-gradient(to left,transparent,#000000 44px)}}`;
   document.head.append(css);
   const check = () => {
     const last = nav.lastElementChild.getBoundingClientRect();

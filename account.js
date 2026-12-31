@@ -26,7 +26,7 @@
 .acct{width:min(380px,calc(100% - 32px))}
 .acct input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:16px}
 .acct input:focus{outline:none;border-color:var(--pink)}
-.a-note{margin-bottom:14px;padding:11px 13px;border-radius:12px;border:1px solid var(--pink);background:rgba(255,142,203,.1);font-size:13px;line-height:1.7}
+.a-note{margin-bottom:14px;padding:11px 13px;border-radius:12px;border:1px solid var(--pink);background:rgba(237,160,182,.1);font-size:13px;line-height:1.7}
 .a-field{position:relative;margin-top:14px}
 .a-field label{display:block;font-size:12px;color:var(--muted)}
 .a-field.bad input{border-color:#ff7a7a}
@@ -56,7 +56,7 @@
 .o-stat{padding:14px 8px;text-align:center;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .o-stat strong{display:block;font-size:24px;color:var(--pink)}
 .o-stat span{font-size:12px;color:var(--muted)}
-.o-btn{display:inline-block;padding:13px 28px;border:0;border-radius:30px;background:var(--pink);color:#1b1429;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.o-btn{display:inline-block;padding:13px 28px;border:0;border-radius:30px;background:var(--pink);color:#141d29;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
 .o-empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:22px;background:var(--card)}
 .gi{display:inline-block;vertical-align:-3px;margin-inline-end:6px;color:var(--pink)}
 .o-ico .gi{margin:0;vertical-align:0}
@@ -75,10 +75,10 @@
 .o-st i{position:relative;z-index:1;display:block;width:24px;height:24px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--line);background:var(--bg2);font-style:normal;font-size:12px;line-height:20px}
 .o-st+.o-st::before{content:'';position:absolute;top:11px;inset-inline-start:-50%;width:100%;height:2px;background:var(--line)}
 .o-st.done,.o-st.active{color:var(--text)}
-.o-st.done i{background:var(--pink);border-color:var(--pink);color:#1b1429}
+.o-st.done i{background:var(--pink);border-color:var(--pink);color:#141d29}
 .o-st.active i{border-color:var(--pink);animation:oPulse 1.4s ease-in-out infinite}
 .o-st.done::before,.o-st.active::before{background:var(--pink)}
-@keyframes oPulse{50%{box-shadow:0 0 0 6px rgba(255,142,203,.25)}}
+@keyframes oPulse{50%{box-shadow:0 0 0 6px rgba(237,160,182,.25)}}
 @media (prefers-reduced-motion:reduce){.o-st.active i{animation:none}}
 .o-done{margin-top:14px;padding:14px;border-radius:14px;border:1px solid #4cd18a;background:rgba(76,209,138,.08)}
 .o-done h4{margin:0 0 8px;font-size:15px}
@@ -92,7 +92,7 @@
 .ac-value{margin-top:4px;font-weight:800;text-align:start;overflow-wrap:anywhere}
 html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
 .ac-main{display:block;text-align:center;margin-top:18px}
-.ac-out{display:block;width:100%;margin-top:48px;padding:13px;border:0;border-radius:30px;background:#e5484d;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.ac-out{display:block;width:100%;margin-top:48px;padding:13px;border:0;border-radius:30px;background:#e5484d;color:#ffffff;font:inherit;font-weight:800;cursor:pointer}
 .o-badge.wait{border-color:#ffd166;color:#ffd166}
 .o-st{font-size:10px}
 .o-st.done i{background:var(--bg2);border-color:#4cd18a;color:#4cd18a}
@@ -101,7 +101,7 @@ html[dir=rtl] .ac-value[dir=ltr]{text-align:right}
 .o-st.stop i{background:var(--bg2);border-color:#ff7a7a;color:#ff7a7a}
 .o-st.stop::before{background:#ff7a7a}
 @keyframes oRing{50%{box-shadow:0 0 0 6px rgba(255,209,102,.28)}}
-body.light-mode .o-st.active i{border-color:#c99000;color:#8a6100}
+body.light-mode .o-st.active i{border-color:#a35c26;color:#703f1a}
 .o-steps{padding:8px 0 2px;overflow:visible}
 .o-st{min-width:0;line-height:1.5}
 .o-st i{box-sizing:border-box;width:26px;height:26px;line-height:22px;z-index:2}
@@ -110,9 +110,9 @@ body.light-mode .o-st.active i{border-color:#c99000;color:#8a6100}
 @keyframes oRingSoft{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.o-st.active i::after{animation:none}}
 .o-st+.o-st::before{top:12px;inset-inline-start:calc(-50% + 15px);width:calc(100% - 30px)}
-body.light-mode .o-badge.wait{border-color:#8a6100;color:#8a6100}
+body.light-mode .o-badge.wait{border-color:#703f1a;color:#703f1a}
 body.light-mode .o-badge.done{border-color:#14803f;color:#14803f}
-.o-cancel{display:block;width:100%;margin-top:14px;padding:11px;border:0;border-radius:30px;background:#e5484d;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.o-cancel{display:block;width:100%;margin-top:14px;padding:11px;border:0;border-radius:30px;background:#e5484d;color:#ffffff;font:inherit;font-weight:800;cursor:pointer}
 .o-det{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);white-space:pre-line;line-height:1.8;font-size:14px;color:var(--muted)}
 .o-total{margin-top:10px;font-weight:800}
 .o-msg{padding:20px;text-align:center;color:var(--muted)}
@@ -120,7 +120,7 @@ body.light-mode .o-badge.done{border-color:#14803f;color:#14803f}
 .o-banner{position:fixed;z-index:900;top:86px;inset-inline:12px;max-width:420px;margin-inline:auto;padding:14px 16px;border-radius:16px;border:1px solid var(--pink);background:var(--bg2);color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:14px;line-height:1.6;touch-action:pan-y;cursor:grab;user-select:none;animation:oNudge 2.6s ease-in-out .7s}
 .o-banner>div{padding-left:30px}
 .o-banner b{display:block}
-.o-banner a{display:block;width:max-content;margin:10px 0 0 auto;padding:8px 18px;border-radius:20px;background:var(--pink);color:#1b1429;font-weight:800;text-decoration:none}
+.o-banner a{display:block;width:max-content;margin:10px 0 0 auto;padding:8px 18px;border-radius:20px;background:var(--pink);color:#141d29;font-weight:800;text-decoration:none}
 .o-banner button{position:absolute;top:8px;left:10px;width:30px;height:30px;padding:0;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer}
 @keyframes oNudge{45%,55%{transform:translateX(90px);opacity:.4}}`;
   document.head.append(css);
